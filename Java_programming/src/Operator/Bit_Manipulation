@@ -1,0 +1,26 @@
+1.============ Get Bit =============
+Q.Get the 3rd bit(Position 2) of the number n. n=0101
+=> i. Bit Mask 1<< i(position)
+   ii. Operation AND
+   B.M = 0001<<2 = 0100
+   n AND B.M = 0101 AND 0100 = 0100= (1)
+
+2.============ Set Bit =============
+Q.Set the 2rd bit(Position 1) of the number n. n=0101
+=> i. Bit Mask 1<< i(position)
+   ii. Operation OR
+   B.M = 0001<<1 = 0010
+
+   n OR BM = 0101 Or 0010 = 0111 (2nd bit 1)
+
+3.============ Clear Bit =============
+   Q.Set the 2rd bit(Position 1) of the number n. n=0101
+   => i. Bit Mask 1<< i(position)
+      ii. Operation AND with NOT
+       B.M = 0001<<2 = 0100
+       ~(0100)=1011
+       0101 AND 1011 = 0001 (3rd element 0 done)
+
+4.============ Update Bit ===============
+Q.Update 2d bit(position 1) of the number n to 1 . (n=0101) Set bit
+Q.Update 2d bit(position 1) of the number n to 0 . (n=0101) clear bit

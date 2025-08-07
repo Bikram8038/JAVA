@@ -1,0 +1,10 @@
+0.Assignment Operator : = , +=, -= , *= , /=
+1. Relational Operators : ==, != , < , > , <= , >=
+2. Logical Operator : && , || , !
+3. Bitwise Operator :
+    &  => 0101 & 0110 = 0100
+    | => 1011 | 0110 = 1111
+    ^ (xor)  => 0110 ^ 1011 = 1101 ( similar 0 , different 1 )
+    ~ (one's complements)  => ~(1010) = 0101
+    << (Binary left shift) => 1111<<1 = 1110 , 0110<<2=1000
+    >> (Binary right shift) => 1111>>1 = 0111 , 1001>>2=0010
