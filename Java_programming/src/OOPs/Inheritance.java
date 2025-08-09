@@ -1,6 +1,6 @@
 //Inheritance
 //1. single level inh. => Base class -> derived class
-//2. Multi level inh. => Base class -> derived class -> derived class
+//2. Multi level inh. =>Not allow in java -> solution use Interface ( A class inh. property and methods to derived class B & C )
 //3. Hierarchical inh. => Base class -> derived class 1 : Base class -> derived class 2 : Base class -> derived class3
 //4. Hybrid inh. => mixed of all inh.
 package OOPs;
