@@ -1,25 +1,21 @@
 import java.lang.*;
 import java.util.concurrent.SubmissionPublisher;
-class Access{
-    String acc;
-    int password;
-    Access(){
-        System.out.println(password);
+class A{
+    void Father(){
+        System.out.println("B1");
     }
-        Access(int n){
-           password=n;
-            System.out.println(password);
-        }
-        Access(String name){
-            acc=name;
-            System.out.println(this.acc);
-        }
-
+}
+class B extends A{
+    void Father(){
+        System.out.println("B2");
+    }
+}
+class Boy extends B{
+    String ram;
 }
 public class Main {
     public static void main(String[] args) {
-        Access ac1=new Access(100);
-        Access ac2= new Access("nmn");
-
+        Boy a1=new Boy();
+        a1.Father();
     }
 }
