@@ -1,0 +1,36 @@
+@ Object-Oriented Programming (OOPs)
+    |
+    |----> 1. Encapsulation
+    |----> 2. Inheritance
+    |----> 3. Polymorphism
+    |----> 4. Abstraction
+
+  # Objects=> real life entities
+  # Classes => Group of these entities
+  # Constructor
+  # Methods
+  # Access Modifier
+
+1. Encapsulation
+    => Encapsulation is defined as the wrapping up of data & methods under a single unit. it implements data hiding.
+    => class = data + method in a capsule.
+
+2. Inheritance
+    => Inheritance is when properties & methods of base class are passed on to a derived class.
+    Type :-
+        Single Level
+        Multi level
+        Hierarchical
+        hybrid
+
+3. Polymorphism
+    => Multiple form of a constructor of Methods
+    Type :-
+        Compile Time Poly(Static) => Method OverLoading
+        Run Time Poly (Dynamic) => Method OverRiding
+
+4. Abstraction
+    => Hiding all unnecessary details and showing only the important parts to the user.
+    Types :-
+        Abstract Class ( can not create instance(object) of abstract class ).(abstract method cannot have a body )
+        Interfaces (Use Multiple inheritance )(Total Abstraction )

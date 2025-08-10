@@ -3,9 +3,11 @@
 
 package OOPs;
 abstract class Animal{
+    // create a constructor of abstract class ** first call here then parents class
     Animal(){
         System.out.println("You create a new animal ");
     }
+    //  abstract methods there is an idea , where any class extends this class there have must be content this walk functions
     abstract void walk();
     public void eat(){
         System.out.println("they eat ");
@@ -36,8 +38,9 @@ public class Abstract_class {
         horse.walk();
         horse.eat();
 
-        //run time error-------------------
+//run time error-------------------
 //        Animal newAni= new Animal();
 //        newAni.walk();
+
     }
 }
