@@ -33,4 +33,5 @@
     => Hiding all unnecessary details and showing only the important parts to the user.
     Types :-
         Abstract Class ( can not create instance(object) of abstract class ).(abstract method cannot have a body )
-        Interfaces (Use Multiple inheritance )(Total Abstraction )
+        Interfaces (Blueprint of a class) (Use Multiple inheritance )(Total Abstraction )
+
