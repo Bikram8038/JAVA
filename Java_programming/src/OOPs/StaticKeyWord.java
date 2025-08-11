@@ -14,7 +14,13 @@ public class StaticKeyWord {
     public static void main(String[] args) {
         Student s1=new Student();
         s1.schoolname="BIT";
+        s1.seter("Bikram");
+        String st=s1.getter();
+        System.out.println(st);
         Student s2=new Student();
         System.out.println(s2.schoolname);
+        s2.seter("Ram");
+        st=s2.getter();
+        System.out.println(st);
     }
 }
