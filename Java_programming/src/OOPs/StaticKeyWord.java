@@ -1,6 +1,7 @@
 package OOPs;
 class Student{
     String name;
+    int id;
     static String schoolname;
      String getter(){
         return this.name;
