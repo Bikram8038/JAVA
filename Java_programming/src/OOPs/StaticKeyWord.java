@@ -21,6 +21,11 @@ public class StaticKeyWord {
         System.out.println(s2.schoolname);
         s2.seter("Ram");
         st=s2.getter();
+        System.out.println(s2.schoolname);
         System.out.println(st);
+        Student s3=new Student();
+        s3.schoolname="BIT2";
+        System.out.println(s3.schoolname);
+        System.out.println(s1.schoolname);
     }
 }
