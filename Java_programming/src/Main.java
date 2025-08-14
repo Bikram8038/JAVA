@@ -2,18 +2,20 @@ import java.lang.*;
 import java.util.Scanner;
 
 public class Main {
-    public static void re(int x,int n,int i){
-        if(i==n+1){
-            return;
+    public static int re(int n){
+        if(n==0||n==1){
+            return 1;
         }
-        System.out.print(x+"*"+i+"=");
-        x*=i;
-        System.out.println(x);
-        re(x,n,i+1);
+//        int hor=re(n-j,m-i,i,j);
+//        int ver=re(n-i,m-j,i,j);
+        int hor=re(n-1);
+        int ver=re(n-2);
+
+        return hor+ver;
     }
     public static void main(String[] args) {
-        Scanner input=new Scanner(System.in);
-        int n=input.nextInt();
-        re(1,n,1);
+        int n=4,m=7;
+        int i=2,j=3;
+        System.out.println(re(n));
     }
 }
