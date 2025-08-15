@@ -1,7 +1,7 @@
 //Print all binary string of N size without consecutive ones( 11 not allow )
+
 package Recursion;
 import java.util.Scanner;
-import static java.lang.Math.pow;
 
 public class BinaryString {
     public static void printStr(int n,String str, String last){
