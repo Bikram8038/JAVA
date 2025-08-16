@@ -57,7 +57,6 @@ public class Merge_Sort {
         for(int i = 0; i < n; i++) {
            arr[i]=input.nextInt();
         }
-//        int[] arr={5,7,1,3,6,9,4,2};
         System.out.print("UnSorted : ");
         display(arr);
         margeSort(arr,0,arr.length-1);
