@@ -32,7 +32,6 @@ public class Quick_Sort {
         int temp=pi;
         arr[li]=arr[j];
         arr[j]=temp;
-
         return pi;
     }
 //    public static void swap(int a,int b){
