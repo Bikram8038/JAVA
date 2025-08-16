@@ -3,7 +3,6 @@ package Divide_Conquer;
 public class Quick_Sort {
     public static void main(String[] args) {
         int[] arr={7,5,1,3,4,9,6};
-//        System.out.println(arr[arr.length-1]);
         quickSort(arr,0, arr.length-1);
         display(arr);
     }
@@ -21,24 +20,19 @@ public class Quick_Sort {
         for (int i = fi; i < li; i++) {
             if(arr[i]<=pi){
                 j++;
-//                swap(arr[j],arr[i]);
                 int temp=arr[j];
                 arr[j]=arr[i];
                 arr[i]=temp;
             }
         }
         j++;
-//        swap(arr[li],arr[j]);
         int temp=pi;
         arr[li]=arr[j];
         arr[j]=temp;
-        return pi;
+
+        return j;
     }
-//    public static void swap(int a,int b){
-//        int temp=a;
-//        a=b;
-//        b=temp;
-//    }
+
     public static void display(int[] arr){
         for (int i = 0; i < arr.length-1; i++) {
             System.out.print(arr[i]+" ");
@@ -46,3 +40,4 @@ public class Quick_Sort {
     }
 
 }
+
