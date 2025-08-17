@@ -9,7 +9,7 @@ public class Rotated_Sort {
         if(arr[mid]==tar){
             return mid;
         }
-        //mid on line 1
+        //mid-on line 1
         if(arr[si]<= arr[mid]){
             //case1
             if(arr[si]<= tar && tar<=arr[mid]){
