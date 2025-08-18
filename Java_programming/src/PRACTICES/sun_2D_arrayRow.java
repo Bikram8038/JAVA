@@ -29,10 +29,10 @@ public class sun_2D_arrayRow {
                break;
            }
         }
-        System.out.println(" Sum : "+sum);
+        System.out.println("Sum : "+sum);
     }
     public static void display(int[][] arr, int n){
-        System.out.println("the elements : ");
+        System.out.println("Elements : ");
         for (int i = 0; i < n; i++) {
             for (int j = 0; j <n; j++) {
                 System.out.print(arr[i][j] + " ");
