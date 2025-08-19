@@ -9,7 +9,6 @@ class Simple {
             return;
         }
         arr[i]=i+1;
-
         changeVal(arr,i+1,n);
         System.out.print(" "+arr[i]);
         arr[i]-=2;
