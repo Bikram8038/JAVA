@@ -3,6 +3,27 @@ package BackTracking;
 import java.util.Scanner;
 
 public class nQueens {
+    public static boolean issafe(String[][] board,int row, int colm){
+        //case1: Vertical up
+        for (int i = row-1; i>=0; i--) {
+            if (board[i][colm]==" Q") {
+                return false;
+            }
+        }
+        //case2: Diagonal left up
+        for (int i = row-1,j=colm-1; i >=0 && j>=0 ; i--,j--) {
+            if (board[i][j]==" Q"){
+                return false;
+            }
+        }
+        //case3: Diagonal right
+        for (int i = row-1,j=colm+1; i>=0 && j< board.length; i--,j++) {
+            if (board[i][j]==" Q"){
+                return true;
+            }
+        }
+        return true;
+    }
     public static void putQueen(String[][] board, int row){
         //base case
         if(row== board.length){
@@ -10,9 +31,11 @@ public class nQueens {
             return;
         }
         for (int j = 0; j < board.length; j++) {
-            board[row][j]=" Q";
-            putQueen(board,row+1);
-            board[row][j]=" X";
+            if(issafe(board,row,j)){
+                board[row][j]=" Q";
+                putQueen(board,row+1);
+                board[row][j]=" X";
+            }
         }
     }
     public static void main(String[] args) {
