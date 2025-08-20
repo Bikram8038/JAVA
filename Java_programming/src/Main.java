@@ -2,20 +2,21 @@ import java.lang.*;
 import java.util.Scanner;
 
 public class Main {
-    public static int re(int n){
+    public static void re(int n,int i,int j){
         if(n==0) {
-//            System.out.println(" 0");
-            return 0;
+            return;
         }
-        if(n==1){
-//            System.out.println(" 1");
-            return 1;
-        }
+        int temp=i+j;
+        System.out.print(" "+temp);
+        i=j;
+        j=temp;
+        re(n-1,i,j);
 
-        return re(n-1)+re(n-2);
     }
     public static void main(String[] args) {
-       int n= re(8);
-        System.out.println(n);
+        System.out.print(" 0");
+        System.out.print(" 1");
+        re(5,0,1);
+//        System.out.println(n);
     }
 }
