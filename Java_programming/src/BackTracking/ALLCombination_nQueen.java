@@ -3,9 +3,21 @@ package BackTracking;
 import java.util.Scanner;
 
 public class ALLCombination_nQueen {
-    public static void printBoard(String[][] b,int n){
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
+    public static void nQueen(String[][] board, int row){
+        if(row== board.length){
+            printBoard(board);
+            return;
+        }
+        for (int i = 0; i < board.length; i++) {
+            board[row][i]=" Q";
+            nQueen(board,row+1);
+            board[row][i]=" X";
+        }
+    }
+    public static void printBoard(String[][] b){
+        System.out.println("__________________Board__________________");
+        for (int i = 0; i < b.length; i++) {
+            for (int j = 0; j < b.length; j++) {
                 System.out.print(b[i][j]+" ");
             }
             System.out.println();
@@ -18,9 +30,10 @@ public class ALLCombination_nQueen {
         String[][] board=new String[n][n];
         for (int i = 0; i < n; i++) {
             for (int j = 0; j <n; j++) {
-                board[i][j]="_";
+                board[i][j]=" X";
             }
         }
-        printBoard(board,n);
+        nQueen(board,0);
+//        printBoard(board,n);
     }
 }
