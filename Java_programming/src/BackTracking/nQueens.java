@@ -16,10 +16,10 @@ public class nQueens {
                 return false;
             }
         }
-        //case3: Diagonal right
+        //case3: Diagonal right up
         for (int i = row-1,j=colm+1; i>=0 && j< board.length; i--,j++) {
             if (board[i][j]==" Q"){
-                return true;
+                return false;
             }
         }
         return true;
