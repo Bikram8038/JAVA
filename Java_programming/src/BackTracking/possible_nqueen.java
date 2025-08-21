@@ -4,6 +4,7 @@ package BackTracking;
 import java.util.Scanner;
 
 public class possible_nqueen {
+    static int count=0;
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         System.out.print("Enter row no. : ");
@@ -14,20 +15,30 @@ public class possible_nqueen {
                 board[i][j] = 'X';
             }
         }
-        possNqueen(board,0);
-    }
-    public static void possNqueen(char[][] board, int row){
-        if(row==board.length){
+        if (possNqueen(board,0)){
+            System.out.println("Solution possible : ");
+            System.out.println(count);
             printBoard(board);
-            return;
+        }
+        else{
+            System.out.println("Solution is not possible : ");
+        }
+    }
+    public static boolean possNqueen(char[][] board, int row){
+        if(row==board.length){
+            count++;
+            return true;
         }
         for (int j = 0; j < board.length; j++) {
             if(isSafe(board,row,j)){
                 board[row][j]='Q';
-                possNqueen(board,row+1);
+                if(possNqueen(board,row+1)){
+                    return true;
+                }
                 board[row][j]='X';
             }
         }
+        return false;
     }
     public static boolean isSafe(char[][] board, int row,int col){
         //case1:
