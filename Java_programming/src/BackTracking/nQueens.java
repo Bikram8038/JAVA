@@ -3,6 +3,33 @@ package BackTracking;
 import java.util.Scanner;
 
 public class nQueens {
+
+    public static void main(String[] args) {
+        Scanner input=new Scanner(System.in);
+        System.out.print("Enter row no. : ");
+        int n= input.nextInt();
+        String[][] board=new String[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                board[i][j]=" X";
+            }
+        }
+        putQueen(board,0);
+    }
+    public static void putQueen(String[][] board, int row){
+        //base case
+        if(row== board.length){
+            printBoard(board);
+            return;
+        }
+        for (int j = 0; j < board.length; j++) {
+            if(issafe(board,row,j)){
+                board[row][j]=" Q";
+                putQueen(board,row+1);
+                board[row][j]=" X";
+            }
+        }
+    }
     public static boolean issafe(String[][] board,int row, int colm){
         //case1: Vertical up
         for (int i = row-1; i>=0; i--) {
@@ -23,32 +50,6 @@ public class nQueens {
             }
         }
         return true;
-    }
-    public static void putQueen(String[][] board, int row){
-        //base case
-        if(row== board.length){
-            printBoard(board);
-            return;
-        }
-        for (int j = 0; j < board.length; j++) {
-            if(issafe(board,row,j)){
-                board[row][j]=" Q";
-                putQueen(board,row+1);
-                board[row][j]=" X";
-            }
-        }
-    }
-    public static void main(String[] args) {
-        Scanner input=new Scanner(System.in);
-        System.out.print("Enter row no. : ");
-        int n= input.nextInt();
-        String[][] board=new String[n][n];
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                board[i][j]=" X";
-            }
-        }
-        putQueen(board,0);
     }
     public static void printBoard(String[][] board){
         System.out.println("______________Board______________");

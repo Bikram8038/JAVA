@@ -14,7 +14,6 @@ public class ALLCombination_nQueen {
             }
         }
         nQueen(board,0);
-//        printBoard(board,n);
     }
     public static void nQueen(String[][] board, int row){
         if(row== board.length){
@@ -22,7 +21,7 @@ public class ALLCombination_nQueen {
             return;
         }
         for (int i = 0; i < board.length; i++) {
-            board[row][i]=" Q";
+            board[row][i]=" 👑";
             nQueen(board,row+1);
             board[row][i]=" X";
         }
