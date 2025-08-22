@@ -14,7 +14,6 @@ public class Sudoku {
                 {8,2,7,0,0,9,0,1,3},
         };
         display(sudoku);
-
     }
     public static void display(int[][] sudoku){
         System.out.println("------------Sudoku-------------------");
