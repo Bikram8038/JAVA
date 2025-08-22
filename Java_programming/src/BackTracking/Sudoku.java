@@ -14,6 +14,62 @@ public class Sudoku {
                 {8,2,7,0,0,9,0,1,3},
         };
         display(sudoku);
+        if(solve(sudoku,0,0)){
+            System.out.println("Solution exists.");
+            display(sudoku);
+        }
+        else
+            System.out.println("Solution does not exist.");
+    }
+    public static boolean solve(int[][] sudoku, int row,int col){
+       //base case
+        if(row==sudoku.length){
+            return true;
+        }
+
+        int nxtrow=row,nxtcol=col+1;
+        if(col+1==sudoku.length){
+            nxtrow=row+1;
+            nxtcol=0;
+        }
+        if(sudoku[row][col]!=0){
+            return solve(sudoku,nxtrow,nxtcol);
+        }
+        for (int digit = 1; digit <=sudoku.length ; digit++) {
+            if(issafe(sudoku,row,col,digit)){
+                sudoku[row][col]=digit;
+               if(solve(sudoku,nxtrow,nxtcol)){
+                   return true;
+               }
+               sudoku[row][col]=0;
+            }
+        }
+        return false;
+    }
+    public static boolean issafe(int[][] sudoku,int row, int col,int digit){
+        //case1: full row check
+        for (int j = 0; j < sudoku.length ; j++) {
+            if(sudoku[row][j]==digit){
+                return false;
+            }
+        }
+        //case2: full column check
+        for (int i = 0; i <sudoku.length ; i++) {
+            if(sudoku[i][col]==digit){
+                return false;
+            }
+        }
+        //case3: 3X3 grid
+        int sr=(row/3)*3;
+        int sc=(col/3)*3;
+        for (int i = sr; i <sr+3; i++) {
+            for (int j = sc; j < sc+3; j++) {
+                if (sudoku[i][j]==digit){
+                    return false;
+                }
+            }
+        }
+        return true;
     }
     public static void display(int[][] sudoku){
         System.out.println("------------Sudoku-------------------");
