@@ -29,7 +29,7 @@ public class PairSum2 {
               break;
             }
         }
-        //find target value
+        //find target valuen
         for(int i=0;i<len;i++){
             int temp= list.get(lp)+ list.get(rp);
             if (temp==tar){
