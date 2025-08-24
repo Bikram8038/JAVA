@@ -106,7 +106,7 @@ public class LinkedList {
         temp.next=null;
         size--;
     }
-    //Remove Nth Node
+    //Remove Nth Node by data
     public void removeNthByData(int data){
         if(head==null){
             System.out.println("Linked list is empty!");
@@ -139,7 +139,40 @@ public class LinkedList {
         temp.next=null;
         size--;
     }
-
+    // delete Nth node from End by index
+    public void deleteNthFromEnd(int n){
+        if (head==null){
+            System.out.println("Linked list is empty!");
+            return;
+        }
+        //calculate size
+        int sz=0;
+        Node temp=head;
+        while (temp!=null){
+            sz++;
+            temp=temp.next;
+        }
+        // delete head => n==size
+        if(n==sz){
+            System.out.println("Deleted node! data "+head.data);
+            head=head.next;
+            size--;
+            return;
+        }
+        // delete n=size-n+1 node
+        int i=1;
+        int iToFind=sz-n;
+        Node prev=head;
+        while(i<iToFind){
+            prev=prev.next;
+            i++;
+        }
+        temp=prev.next;
+        System.out.println("Deleted node! data "+temp.data);
+        prev.next=prev.next.next;
+        temp.next=null;
+        size--;
+    }
     //Search with iterator
     public int Search(int data){
         Node temp=head;
@@ -191,6 +224,16 @@ public class LinkedList {
         }
         head=prev;
     }
+    // find middle node by slow-fast approach
+    public Node findMiddle(){
+        Node slow=head;
+        Node fast=head;
+        while (fast!=null && fast.next!=null){
+            slow=slow.next; //+1
+            fast=fast.next.next; //+2
+        }
+        return slow;
+    }
     public static void main(String[] args) {
         LinkedList ll=new LinkedList();
          ll.addFirst(1);
@@ -201,5 +244,8 @@ public class LinkedList {
          ll.printNode();
          ll.addMiddle(2  ,5);
          ll.printNode();
+         ll.deleteNthFromEnd(2);
+         ll.printNode();
+
     }
 }
