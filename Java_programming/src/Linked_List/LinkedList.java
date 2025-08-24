@@ -141,11 +141,22 @@ public class LinkedList {
         if(head==null){
             return;
         }
-        Reverse(head.next);
+       printReverse(head.next);
         System.out.print(head.data+" -> ");
     }
     // Linked List reverse
-    public void
+    public void Reverse(){
+        Node prev=null;
+        Node curr=tail=head;
+        Node next;
+        while (curr!=null){
+            next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
+        }
+        head=prev;
+    }
     public static void main(String[] args) {
         LinkedList ll=new LinkedList();
          ll.addFirst(1);
@@ -156,15 +167,17 @@ public class LinkedList {
          ll.printNode();
          ll.addMiddle(2  ,5);
          ll.printNode();
-        System.out.println("linked list size : "+size);
+//        System.out.println("linked list size : "+size);
 //        ll.removeFirst();
 //        ll.printNode();
 //        ll.removeLast();
 //        ll.printNode();
-         int x=ll.Search(8);
-        System.out.println(x);
-         x=ll.recSearch(5);
-        System.out.println(x);
-        ll.printReverse(head);
+//         int x=ll.Search(8);
+//        System.out.println(x);
+//         x=ll.recSearch(5);
+//        System.out.println(x);
+//        ll.printReverse(head);
+        ll.Reverse();
+        ll.printNode();
     }
 }
