@@ -53,15 +53,7 @@ public class LinkedList {
         temp.next=newNode;
 
     }
-    //print size of linked list
-//    public void printSize(){
-//        Node temp=head;
-//        while (temp!=null){
-//            size+=1;
-//            temp=temp.next;
-//        }
-//        System.out.println("linked list size : "+size);
-//    }
+
     // display node
     public void printNode(){
         if(head==null){
@@ -73,19 +65,106 @@ public class LinkedList {
             System.out.print(temp.data+" -> ");
             temp=temp.next;
         }
+        System.out.print("NULL");
         System.out.println();
     }
+    // remove first
+    public void removeFirst(){
+        if(head==null){
+            System.out.println("linked list is empty!");
+            return;
+        }
+        else if(size==1){
+            System.out.println("delete 1st node "+ head.data);
+            head=tail=null;
+            size=0;
+            return;
+        }
+        System.out.println("delete 1st node "+ head.data);
+        size--;
+        head=head.next;
+    }
+    //remove last
+    public void removeLast(){
+        if(head==null){
+            System.out.println("linked list is empty!");
+            return;
+        } else if (size==1) {
+            System.out.println("deleted last node "+ head.data);
+            head=tail=null;
+            size=0;
+            return;
+        }
+        Node temp=head;
+        int i=0;
+        while (i<size-2){
+            temp=temp.next;
+            i++;
+        }
+        System.out.println("Deleted last node : "+tail.data);
+        tail=temp;
+        temp.next=null;
+        size--;
+    }
+    //Search with iterator
+    public int Search(int data){
+        Node temp=head;
+        int idx=0;
+        while (temp!=null){
+            if (temp.data==data){
+                return idx;
+            }
+            idx++;
+            temp=temp.next;
+        }
+        return -1;
+    }
+    // Search with recursive
+    public int recSearch(int key){
+        return helper(head,key);
+    }
+    public int helper(Node head,int key){
+        if(head==null){
+            return -1;
+        }
+        if(head.data==key){
+            return 0;
+        }
+        int idx=helper(head.next,key);
+        if(idx==-1){
+            return -1;
+        }
+        return idx+1;
+    }
+    //print node Reverse Linked List
+    public void printReverse(Node head){
+        if(head==null){
+            return;
+        }
+        Reverse(head.next);
+        System.out.print(head.data+" -> ");
+    }
+    // Linked List reverse
+    public void
     public static void main(String[] args) {
         LinkedList ll=new LinkedList();
-         ll.addFirst(2);
-         ll.printNode();
          ll.addFirst(1);
+         ll.printNode();
+         ll.addFirst(0);
          ll.printNode();
          ll.addLast(3);
          ll.printNode();
-         ll.addMiddle(3  ,5);
+         ll.addMiddle(2  ,5);
          ll.printNode();
-//         ll.printSize();
         System.out.println("linked list size : "+size);
+//        ll.removeFirst();
+//        ll.printNode();
+//        ll.removeLast();
+//        ll.printNode();
+         int x=ll.Search(8);
+        System.out.println(x);
+         x=ll.recSearch(5);
+        System.out.println(x);
+        ll.printReverse(head);
     }
 }
