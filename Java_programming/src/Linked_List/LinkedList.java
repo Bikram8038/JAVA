@@ -107,15 +107,37 @@ public class LinkedList {
         size--;
     }
     //Remove Nth Node
-    public void removeNth(int data){
+    public void removeNthByData(int data){
+        if(head==null){
+            System.out.println("Linked list is empty!");
+            return;
+        }
         Node temp=head;
-        Node prev=null;
+        //delete existing one node
+        if(temp.data==data && size==1 ){
+            System.out.println("Deleted node! data "+temp.data);
+            head=tail=null;
+            size--;
+            return;
+        }
+        //delete head node
+        if(head.data==data){
+            System.out.println("Deleted node! data "+temp.data);
+            head=head.next;
+            temp.next=null;
+            size--;
+            return;
+        }
+        // remaining nodes
+        Node prev=head;
         while (temp.data!=data){
             prev=temp;
             temp=temp.next;
         }
-        prev.next=temp.next;
+        System.out.println("Deleted node! data "+temp.data);
+        prev.next=prev.next.next; // *** prev.next.next==temp.next
         temp.next=null;
+        size--;
     }
 
     //Search with iterator
@@ -189,7 +211,17 @@ public class LinkedList {
 //         x=ll.recSearch(5);
 //        System.out.println(x);
 //        ll.printReverse(head);
-        ll.Reverse();
+//        ll.Reverse();
+//        ll.printNode();
+//        ll.removeNthByData(5);
+//        ll.printNode();
+//        ll.removeNthByData(0);
+//        ll.printNode();
+//        ll.removeFirst();
+//        ll.removeFirst();
+//        ll.printNode();
+        ll.removeNthByData(5);
         ll.printNode();
+//        System.out.println(size);
     }
 }
