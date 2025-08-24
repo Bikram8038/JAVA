@@ -106,6 +106,18 @@ public class LinkedList {
         temp.next=null;
         size--;
     }
+    //Remove Nth Node
+    public void removeNth(int data){
+        Node temp=head;
+        Node prev=null;
+        while (temp.data!=data){
+            prev=temp;
+            temp=temp.next;
+        }
+        prev.next=temp.next;
+        temp.next=null;
+    }
+
     //Search with iterator
     public int Search(int data){
         Node temp=head;
