@@ -234,18 +234,48 @@ public class LinkedList {
         }
         return slow;
     }
+    //check palindrome
+    public boolean checkPalindrome(){
+        if(head==null || head.next==null){
+            return true;
+        }
+        //step 1 : find mid
+        Node midNode=findMiddle();
+        //step 2 : reverse 2nd half
+        Node prev=null;
+        Node curr=midNode;
+        Node next;
+        while (curr!=null){
+            next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
+        }
+        Node Right=prev; // right head
+        Node Left=head;  // left head
+        //step 3 : check left half & right half
+        while (Right!=null){
+            if(Right.data!=Left.data){
+                return false;
+            }
+            Right=Right.next;
+            Left=Left.next;
+        }
+        return true;
+    }
     public static void main(String[] args) {
         LinkedList ll=new LinkedList();
+         ll.addFirst(2);
+         ll.printNode();
          ll.addFirst(1);
          ll.printNode();
-         ll.addFirst(0);
+         ll.addLast(1);
          ll.printNode();
-         ll.addLast(3);
+         ll.addMiddle(3  ,1);
          ll.printNode();
-         ll.addMiddle(2  ,5);
-         ll.printNode();
-         ll.deleteNthFromEnd(2);
-         ll.printNode();
+//         ll.deleteNthFromEnd(2);
+//         ll.printNode();
+        System.out.println(ll.checkPalindrome());
 
     }
 }
