@@ -201,27 +201,5 @@ public class LinkedList {
          ll.printNode();
          ll.addMiddle(2  ,5);
          ll.printNode();
-//        System.out.println("linked list size : "+size);
-//        ll.removeFirst();
-//        ll.printNode();
-//        ll.removeLast();
-//        ll.printNode();
-//         int x=ll.Search(8);
-//        System.out.println(x);
-//         x=ll.recSearch(5);
-//        System.out.println(x);
-//        ll.printReverse(head);
-//        ll.Reverse();
-//        ll.printNode();
-//        ll.removeNthByData(5);
-//        ll.printNode();
-//        ll.removeNthByData(0);
-//        ll.printNode();
-//        ll.removeFirst();
-//        ll.removeFirst();
-//        ll.printNode();
-        ll.removeNthByData(5);
-        ll.printNode();
-//        System.out.println(size);
     }
 }
