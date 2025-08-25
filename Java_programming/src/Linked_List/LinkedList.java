@@ -263,19 +263,37 @@ public class LinkedList {
         }
         return true;
     }
+
+    //Detect a Loop or cycle in a linked list(By Floyd's cycle finding Algorithm(slow,fast))
+    public static boolean isCycle(){
+        Node fast=head;
+        Node slow=head;
+        while (fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast){
+                return true;
+            }
+        }
+        return false;
+    }
     public static void main(String[] args) {
-        LinkedList ll=new LinkedList();
-         ll.addFirst(2);
-         ll.printNode();
-         ll.addFirst(1);
-         ll.printNode();
-         ll.addLast(1);
-         ll.printNode();
-         ll.addMiddle(3  ,1);
-         ll.printNode();
-//         ll.deleteNthFromEnd(2);
+//        LinkedList ll=new LinkedList();
+//         ll.addFirst(2);
 //         ll.printNode();
-        System.out.println(ll.checkPalindrome());
+//         ll.addFirst(1);
+//         ll.printNode();
+//         ll.addLast(1);
+//         ll.printNode();
+//         ll.addMiddle(3  ,1);
+//         ll.printNode();
+
+        //check loop
+        head=new Node(1);
+        head.next=new Node(2);
+        head.next.next=new Node(3);
+//        head.next.next.next=head;
+        System.out.println(isCycle());
 
     }
 }
