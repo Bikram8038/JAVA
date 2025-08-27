@@ -306,8 +306,20 @@ public class LinkedList {
         prev.next=null;
     }
     //mergeSort in linked list
-    public static void mergeSort(){
+    public static Node mergeSort(Node head){
+        if(head==null && head.next==null){
+            return head;
+        }
+        //find mid
+        Node mid=findMiddle()
+                ;
+        //left and right mergesort
+        Node rightHead=mid.next;
+        Node newLeft=mergeSort(head);
+        Node newRight=mergeSort(rightHead);
 
+        //merge
+        return merge(newLeft,newRight);
     }
     public static void main(String[] args) {
 //        LinkedList ll=new LinkedList();
