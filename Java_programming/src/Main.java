@@ -3,35 +3,36 @@ import java.util.Scanner;
 
 public class Main {
     public static void marge(int[] arr,int fi,int ls){
-        if(fi<ls){
-            int mid=fi+(ls-fi)/2;
-            marge(arr,fi,mid);
+        if(fi>=ls){
+            return;
+        }
+            int mid=fi+(ls-fi)/2;  // 3 2 1 0
+            marge(arr,fi,mid); // 0-3 = 0-2 = 0-1
             marge(arr,mid+1,ls);
             margeSort(arr,fi,mid,ls);
-        }
     }
     public static void margeSort(int[] arr, int fst,int mid,int lst){
-        int[] temp=new int[lst+1];
+        int[] temp=new int[lst-fst+1]; //
         int i=fst;
-        int j=mid;
+        int j=mid+1;
         int k=0;
         // comparing
-        while(i<mid || j<lst){
+        while(i<=mid && j<=lst){
             if(arr[i]<arr[j]){
-                temp[k]=arr[j];
+                temp[k]=arr[i];
                 k++;
-                j++;
+                i++;
             }
             else {
-                temp[k]=arr[i];
-                k++;i++;
+                temp[k]=arr[j];
+                k++;j++;
             }
         }
         //for left
         while(i<=mid){
             temp[k]=arr[i];
-            i++;
-            k++;
+            i++; // 1 2
+            k++; // 4 5
         }
         //for right
         while(j<=lst){
@@ -39,10 +40,8 @@ public class Main {
             j++;
             k++;
         }
-        k=0;
-        while(k<lst+1){
-            arr[k]=temp[k];
-            k++;
+        for (k = 0, i=fst; k < temp.length; k++,i++) {
+            arr[i]=temp[k];
         }
     }
 

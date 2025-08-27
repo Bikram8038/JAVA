@@ -305,6 +305,10 @@ public class LinkedList {
         // remove cycle=> last.next=null
         prev.next=null;
     }
+    //mergeSort in linked list
+    public static void mergeSort(){
+
+    }
     public static void main(String[] args) {
 //        LinkedList ll=new LinkedList();
 //         ll.addFirst(2);
