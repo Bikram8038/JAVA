@@ -344,14 +344,14 @@ public class LinkedList {
     }
     //mergeSort in linked list
     public Node mergeSort(Node head){
-        if(head==null || head.next!=null){
+        if(head==null || head.next==null){
             return head;
         }
         //find mid
         Node mid=getMid(head);
-                ;
         //left and right mergesort
         Node rightHead=mid.next;
+        mid.next=null;
         Node newLeft=mergeSort(head);
         Node newRight=mergeSort(rightHead);
 
@@ -367,6 +367,9 @@ public class LinkedList {
          ll.addLast(2);
          ll.printNode();
          ll.addMiddle(3  ,1);
+         ll.printNode();
+
+         ll.head=ll.mergeSort(ll.head);
          ll.printNode();
 
         //check loop
