@@ -360,11 +360,11 @@ public class LinkedList {
     }
     public static void main(String[] args) {
         LinkedList ll=new LinkedList();
-         ll.addFirst(2);
+         ll.addFirst(3);
          ll.printNode();
-         ll.addFirst(1);
+         ll.addFirst(6);
          ll.printNode();
-         ll.addLast(1);
+         ll.addLast(2);
          ll.printNode();
          ll.addMiddle(3  ,1);
          ll.printNode();
