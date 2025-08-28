@@ -378,6 +378,5 @@ public class LinkedList {
 //        System.out.println(isCycle());
 //        removeCycle();
 //        System.out.println(isCycle());
-
     }
 }
