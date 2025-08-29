@@ -57,5 +57,6 @@ public class Zik_Zak_LL {
         ll.addFirst(12);
         ll.printAll();
         System.out.println(ll.getMid(head));
+
     }
 }
