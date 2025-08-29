@@ -45,6 +45,27 @@ public class Zik_Zak_LL {
             fast=fast.next.next;
         }
         Node mid=slow;
+        //reverse 2nd half
+        Node curr=mid.next;
+        mid.next=null;
+        Node prev=null,next = null;
+        while (curr!=null){
+            next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
+        }
+        Node left =head;
+        Node right=prev;
+        // alt merge - zig-zag merge
+        Node nextL,nextR;
+        while(left!=null && right!=null){
+            nextL=left.next;
+            left.next=right;
+            nextR=right.next;
+            left=nextL;
+            right=nextR;
+        }
     }
     public static void main(String[] args) {
         Zik_Zak_LL ll=new Zik_Zak_LL();
