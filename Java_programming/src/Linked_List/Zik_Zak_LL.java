@@ -37,12 +37,14 @@ public class Zik_Zak_LL {
         System.out.println(" -> null");
     }
     public void zigzag(){
+        //find mid
         Node slow=head;
         Node fast=head.next;
         while (fast!=null && fast.next!=null){
             slow=slow.next;
             fast=fast.next.next;
         }
+        Node mid=slow;
     }
     public static void main(String[] args) {
         Zik_Zak_LL ll=new Zik_Zak_LL();
