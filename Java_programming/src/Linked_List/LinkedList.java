@@ -308,7 +308,7 @@ public class LinkedList {
     // get middle for merge sort
     private Node getMid(Node head){
         Node slow=head;
-        Node fast=head;
+        Node fast=head.next;
         while (fast!=null && fast.next!=null){
             slow=slow.next;
             fast=fast.next.next;
@@ -319,7 +319,7 @@ public class LinkedList {
     public Node merge(Node head1,Node head2){
         Node mergeLL=new Node(-1);
         Node temp=mergeLL;
-        while (head1!=null || head2!=null) {
+        while (head1!=null && head2!=null) {
             if (head1.data <= head2.data) {
                 temp.next = head1;
                 head1 = head1.next;
@@ -353,8 +353,8 @@ public class LinkedList {
         mid.next=null;
 
         //left and right mergesort
-        Node newRight=mergeSort(rightHead);
         Node newLeft=mergeSort(head);
+        Node newRight=mergeSort(rightHead);
 
         //merge
         return merge(newLeft,newRight);
