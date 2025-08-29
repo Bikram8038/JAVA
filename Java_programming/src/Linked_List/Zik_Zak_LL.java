@@ -1,0 +1,61 @@
+package Linked_List;
+
+public class Zik_Zak_LL {
+    public static Node head;
+    public static Node tail;
+    // Create first Node
+    public static class Node{
+        int data;
+        Node next;
+        Node(int data){
+            this.data=data;
+            this.next=null;
+        }
+    }
+    // add elements
+    public void addFirst(int data){
+        Node newNode=new Node(data);
+        if(head==null){
+            head=tail=newNode;
+            head.data=data;
+            head.next=null;
+        }
+        else {
+            newNode.data=data;
+            newNode.next=head;
+            head=newNode;
+        }
+    }
+    //Print all element
+    public void printAll(){
+        Node temp=head;
+        System.out.print("Head");
+        while (temp!=null){
+            System.out.print(" -> " + temp.data);
+            temp=temp.next;
+        }
+        System.out.println(" -> null");
+    }
+    // middle find
+    public Node getMid(Node head){
+        Node slow=head;
+        Node fast=head.next;
+        while (fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        return slow;
+    }
+    public static void main(String[] args) {
+        Zik_Zak_LL ll=new Zik_Zak_LL();
+        ll.addFirst(22);
+        ll.printAll();
+        ll.addFirst(11);
+        ll.printAll();
+        ll.addFirst(55);
+        ll.printAll();
+        ll.addFirst(12);
+        ll.printAll();
+        System.out.println(ll.getMid(head));
+    }
+}
