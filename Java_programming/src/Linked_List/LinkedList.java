@@ -306,10 +306,10 @@ public class LinkedList {
         prev.next=null;
     }
     // get middle for merge sort
-    private static Node getMid(Node head){
+    private Node getMid(Node head){
         Node slow=head;
         Node fast=head;
-        while (fast!=null&&fast.next!=null){
+        while (fast!=null && fast.next!=null){
             slow=slow.next;
             fast=fast.next.next;
         }
@@ -343,22 +343,18 @@ public class LinkedList {
         return mergeLL.next;
     }
     //mergeSort in linked list
-    public static Node mergeSort(Node head){
+    public Node mergeSort(Node head){
         if(head==null || head.next==null){
             return head;
         }
         //find mid
         Node mid=getMid(head);
-        //left and right mergesort
         Node rightHead=mid.next;
         mid.next=null;
-        try{
-            Node newLeft=mergeSort(head);
-            Node newRight=mergeSort(rightHead);
-        }
-        catch (ArrayIndexOutOfBoundsException err){
-            System.out.println(" error "+err);
-        }
+
+        //left and right mergesort
+        Node newRight=mergeSort(rightHead);
+        Node newLeft=mergeSort(head);
 
         //merge
         return merge(newLeft,newRight);
