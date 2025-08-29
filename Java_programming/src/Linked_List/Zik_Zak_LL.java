@@ -36,15 +36,13 @@ public class Zik_Zak_LL {
         }
         System.out.println(" -> null");
     }
-    // middle find
-    public Node getMid(Node head){
+    public void zigzag(){
         Node slow=head;
         Node fast=head.next;
         while (fast!=null && fast.next!=null){
             slow=slow.next;
             fast=fast.next.next;
         }
-        return slow;
     }
     public static void main(String[] args) {
         Zik_Zak_LL ll=new Zik_Zak_LL();
@@ -56,7 +54,6 @@ public class Zik_Zak_LL {
         ll.printAll();
         ll.addFirst(12);
         ll.printAll();
-        System.out.println(ll.getMid(head));
 
     }
 }
