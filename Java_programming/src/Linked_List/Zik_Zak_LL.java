@@ -17,8 +17,7 @@ public class Zik_Zak_LL {
         Node newNode=new Node(data);
         if(head==null){
             head=tail=newNode;
-            head.data=data;
-            head.next=null;
+            return;
         }
         else {
             newNode.data=data;
