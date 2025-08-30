@@ -1,7 +1,7 @@
 package Linked_List;
 
 public class doublyLL {
-    public static class Node{
+    public class Node{
         int data;
         Node next;
         Node prev;
@@ -13,19 +13,44 @@ public class doublyLL {
     }
     public static Node head;
     public static Node tail;
+    public static int size;
+
     // add first
     public void addfirst(int data){
         Node newNode=new Node(data);
         if(head==null){
             head=tail=newNode;
+            size++;
             return;
         }
         else {
             newNode.data=data;
             newNode.next=head;
             newNode.prev=null;
+            head.prev=newNode;
             head=newNode;
+            size++;
         }
+    }
+    //remove first
+    public void removeFirst(){
+        if(head==null){
+            System.out.println("Linked list is empty!");
+            return;
+        }
+        if(head.next==null){
+            System.out.println("Deleted data : "+head.data);
+            head=tail=null;
+            System.out.println(" Now, Linked list is empty!");
+            size--;
+            return;
+        }
+        System.out.println("Deleted data : "+head.data);
+        Node temp=head;
+        head=temp.next;
+        temp.next=null;
+        head.prev=null;
+        size--;
     }
     // print all elements
     public void printNode(){
@@ -33,13 +58,24 @@ public class doublyLL {
             System.out.println("Linked list is empty");
         }
         Node temp=head;
-        while (temp!=head){
-            System.out.print("-> "+temp.data);
+        System.out.print("head ");
+        while (temp!=null){
+            System.out.print(temp.data+" <=> ");
             temp=temp.next;
         }
-        System.out.println();
+        System.out.println(" null");
     }
     public static void main(String[] args) {
         doublyLL dll=new doublyLL();
+        dll.addfirst(5);
+        dll.addfirst(4);
+        dll.printNode();
+        dll.addfirst(3);
+        dll.addfirst(2);
+        dll.printNode();
+        System.out.println("Size : "+size);
+        dll.removeFirst();
+        dll.printNode();
+        System.out.println("Size : "+size);
     }
 }
