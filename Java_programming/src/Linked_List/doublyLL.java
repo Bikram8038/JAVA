@@ -33,17 +33,17 @@ public class doublyLL {
         }
     }
     //remove first
-    public void removeFirst(){
+    public int removeFirst(){
         if(head==null){
             System.out.println("Linked list is empty!");
-            return;
+            return Integer.MIN_VALUE;
         }
         if(head.next==null){
             System.out.println("Deleted data : "+head.data);
             head=tail=null;
             System.out.println(" Now, Linked list is empty!");
             size--;
-            return;
+            return Integer.MIN_VALUE;
         }
         System.out.println("Deleted data : "+head.data);
         Node temp=head;
@@ -51,6 +51,7 @@ public class doublyLL {
         temp.next=null;
         head.prev=null;
         size--;
+        return temp.data;
     }
     // print all elements
     public void printNode(){

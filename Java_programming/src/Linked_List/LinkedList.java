@@ -69,20 +69,22 @@ public class LinkedList {
         System.out.println();
     }
     // remove first
-    public void removeFirst(){
+    public int removeFirst(){
         if(head==null){
             System.out.println("linked list is empty!");
-            return;
+            return Integer.MIN_VALUE;
         }
         else if(size==1){
             System.out.println("delete 1st node "+ head.data);
             head=tail=null;
             size=0;
-            return;
+            return Integer.MIN_VALUE;
         }
         System.out.println("delete 1st node "+ head.data);
+        int val=head.data;
         size--;
         head=head.next;
+        return val;
     }
     //remove last
     public void removeLast(){
