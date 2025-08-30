@@ -27,6 +27,9 @@ public class Zik_Zak_LL {
     }
     //Print all element
     public void printAll(){
+        if (head==null){
+            System.out.println("Linked list is empty");
+        }
         Node temp=head;
         System.out.print("Head");
         while (temp!=null){
