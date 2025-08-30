@@ -41,7 +41,7 @@ public class doublyLL {
         if(head.next==null){
             System.out.println("Deleted data : "+head.data);
             head=tail=null;
-            System.out.println(" Now, Linked list is empty!");
+            System.out.println("Now, Linked list is empty!");
             size--;
             return Integer.MIN_VALUE;
         }
@@ -52,6 +52,24 @@ public class doublyLL {
         head.prev=null;
         size--;
         return temp.data;
+    }
+    // reverse linked list
+    public void reverseLL(){
+        if(head==null){
+            System.out.println("Linked list is empty!");
+            return;
+        }
+        Node curr=head;
+        Node prev=null;
+        Node next;
+        while(curr!=null){
+            next=curr.next;
+            curr.next=prev;
+            curr.prev=next;
+            prev=curr;
+            curr=next;
+        }
+        head=prev;
     }
     // print all elements
     public void printNode(){
@@ -70,13 +88,12 @@ public class doublyLL {
         doublyLL dll=new doublyLL();
         dll.addfirst(5);
         dll.addfirst(4);
-        dll.printNode();
         dll.addfirst(3);
         dll.addfirst(2);
-        dll.printNode();
+        dll.addfirst(1);
         System.out.println("Size : "+size);
-        dll.removeFirst();
         dll.printNode();
-        System.out.println("Size : "+size);
+        dll.reverseLL();
+        dll.printNode();
     }
 }
