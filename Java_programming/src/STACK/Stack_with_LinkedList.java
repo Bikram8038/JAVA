@@ -24,7 +24,7 @@ public class Stack_with_LinkedList {
                 head=newNode;
                 return;
             }
-            newNode.next=head;
+            head.next=newNode;
             head=newNode;
         }
 
