@@ -5,27 +5,30 @@ import java.util.Stack;
 public class Duplicate_Parentheses {
     public static boolean checkDuplicate( String str){
         Stack<Character> s= new Stack<>();
-        int count=0;
+
         for (int i = 0; i < str.length(); i++) {
             char ch=str.charAt(i);
-            if(ch!=')'){
-                s.push(ch);
+            if(ch==')'){    // closing brackets
+                int count=0;
+                while ( s.pop()!='('){ // given string always valid , not use ')' in first
+                    count++;
+                }
+                if(count<1) {
+                    return true; //it has duplicate
+                }
             }
-            else {
-               while ( s.pop()!='('){
-                   count++;
-               }
-               if(count!=0){
-                   return true;
-               }
+            else { // add element in stack
+                s.push(ch);
             }
         }
 
-        return true;
+        return false;
     }
+
     public static void main(String[] args) {
-        String str=")((a+b))";
-        String str1="((a+b))";
-        String str2="(a+(b+c)))";
+        String str="((a+b))";
+        String str1="(a+b)";
+        String str2="((a+(b+c)))";
+        System.out.println("Is Duplicate = "+checkDuplicate(str1));
     }
 }
