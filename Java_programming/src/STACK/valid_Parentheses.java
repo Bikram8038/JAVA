@@ -4,7 +4,7 @@ import java.util.Stack;
 
 public class valid_Parentheses {
     public static boolean isValid(String str){
-        Stack<Character> s=new Stack<Character>();
+        Stack<Character> s= new Stack<>();
         for (int i = 0; i < str.length(); i++) { //  time complexity O(n)
             char ch=str.charAt(i);
             if (ch=='(' || ch=='{' || ch=='['){   // opening brackets
@@ -16,8 +16,8 @@ public class valid_Parentheses {
                 }
                 if( (s.peek()=='(' && ch==')')||
                     (s.peek()=='{' && ch=='}')||
-                    (s.peek()=='[' && ch==']')
-                ){
+                    (s.peek()=='[' && ch==']'))
+                {
                    s.pop();
                 }
                 else{
