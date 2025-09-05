@@ -11,7 +11,7 @@ public class valid_Parentheses {
                 s.push(ch);
             }
             else{
-                if(ch==')' || ch=='}' || ch==']'){ // close brackets in first
+                if(s.isEmpty() && ( ch==')' || ch=='}' || ch==']')){ // close brackets in first
                     return false;
                 }
                 if( (s.peek()=='(' && ch==')')||
@@ -28,7 +28,7 @@ public class valid_Parentheses {
         return true;
     }
     public static void main(String[] args) {
-        String str="({[]())";
+        String str="({()}[])";
         boolean result=isValid(str);
         System.out.println(result);
     }
