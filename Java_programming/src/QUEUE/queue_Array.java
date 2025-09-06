@@ -22,7 +22,27 @@ public class queue_Array {
             rear=rear+1;
             arr[rear]=data;
          }
-         //
+         //remove element
+         public static int remove(){
+            if(isEmpty){
+                System.out.println("Empty queue");
+                return -1;
+            }
+            int front=arr[0];
+             for (int i = 0; i <rear; i++) {
+                 arr[i]=arr[i+1];
+             }
+             rear=rear-1;
+            return front;
+         }
+         // peek element
+         public static int peek(){
+            if(isEmpty){
+                System.out.println("Empty queue");
+                return -1;
+            }
+            return arr[0];
+         }
     }
     public static void main(String[] args) {
 
