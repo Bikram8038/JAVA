@@ -1,7 +1,7 @@
 package QUEUE;
 
 public class queue_Array {
-     static void arrQueue(){
+     static class arrQueue{
         static int[] arr;
         static int size;
         static int rear;
@@ -24,7 +24,7 @@ public class queue_Array {
          }
          //remove element
          public static int remove(){
-            if(isEmpty){
+            if(isEmpty()){
                 System.out.println("Empty queue");
                 return -1;
             }
@@ -37,7 +37,7 @@ public class queue_Array {
          }
          // peek element
          public static int peek(){
-            if(isEmpty){
+            if(isEmpty()){
                 System.out.println("Empty queue");
                 return -1;
             }
@@ -45,6 +45,14 @@ public class queue_Array {
          }
     }
     public static void main(String[] args) {
-
+        arrQueue q=new arrQueue(5);
+        q.add(1);
+        q.add(2);
+        q.add(3);
+        q.add(4);
+        while (!q.isEmpty()){
+            System.out.println(q.peek());
+            q.remove();
+        }
     }
 }
