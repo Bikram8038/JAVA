@@ -48,8 +48,8 @@ public class maxArea_Histogram {
         System.out.println("Max area in Histogram = "+mxArea);
     }
     public static void main(String[] args) {
-        int[] arr ={2,1,5,6,2,3};
-        int[] arr1={4,5,2,1,3,6,8,4,2,1};
+//        int[] arr ={2,1,5,6,2,3};
+        int[] arr1={4,5,2,1,3,6,8};
         maxArea(arr1);
     }
 }
