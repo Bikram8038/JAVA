@@ -7,6 +7,7 @@ public class maxArea_Histogram {
         int mxArea=0;
         int[] nsr =new int[arr.length];
         int[] nsl=new int[arr.length];
+
         //next Smaller Right
         Stack<Integer> s=new Stack<>();
         for (int i = arr.length-1; i >=0 ; i--) {
@@ -21,6 +22,7 @@ public class maxArea_Histogram {
             }
             s.push(i);
         }
+
         //Next Smaller Left
         s=new Stack<>();
         for (int i = 0; i <arr.length ; i++) {
@@ -35,6 +37,7 @@ public class maxArea_Histogram {
             }
             s.push(i);
         }
+
         //Current Area : width= j-i-1 = nsr[i]-nsl[i]-1
         for (int i = 0; i < arr.length; i++) {
             int height=arr[i];
