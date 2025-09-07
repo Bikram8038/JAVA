@@ -21,15 +21,11 @@ public class Circular_Queue {
                 System.out.println("Queue is full ");
                 return;
             }
-            if(rear==-1 && front==-1){
+            if(front==-1){
                 front=0;
-                rear=0;
-                arr[rear]=data;
             }
-            else {
-                rear = rear + 1;
-                arr[rear] = data;
-            }
+            rear =(rear+1)%size;
+            arr[rear] = data;
         }
         // remove element
         public static int remove(){
@@ -37,17 +33,17 @@ public class Circular_Queue {
                 System.out.println("Queue is empty!");
                 return -1;
             }
-            if(front==rear){
-                int deleteItem=arr[front];
-                front=-1;
-                rear=-1;
-                return deleteItem;
+
+            int deleteItem=arr[front];
+
+            if(front==rear){// remove last element
+                front=rear=-1;
             }
-            else {
-                int deleteItem = arr[front];
+            else { // remove other elements
                 front = (front + 1) % size;
-                return deleteItem;
             }
+
+            return deleteItem;
         }
         //peek element
         public static int peek(){
@@ -63,10 +59,12 @@ public class Circular_Queue {
                 System.out.println("Queue is empty");
                 return;
             }
-            for (int i = front; i <=rear ; i++) {
-                System.out.print(arr[i]+" ");
+            int i=front;
+            while (i!=rear){
+                System.out.print(arr[i] + " ");
+                i=(i+1)%size;
             }
-            System.out.println();
+            System.out.println(arr[i]);
         }
     }
     public static void main(String[] args) {
@@ -74,17 +72,18 @@ public class Circular_Queue {
         q.add(1);
         q.add(2);
         q.add(3);
-        q.add(8);
+        q.add(4);
+
+        q.add(8); // queue is full
         q.display();
+
         System.out.println("Delete "+q.remove());
         q.display();
         System.out.println("Delete "+q.remove());
         q.display();
-        System.out.println("Delete "+q.remove());
-        q.display();
-        System.out.println("Delete "+q.remove());
-        q.display();
-        q.add(8);
+
+        q.add(5);
+        q.add(6);
         q.display();
     }
 }
