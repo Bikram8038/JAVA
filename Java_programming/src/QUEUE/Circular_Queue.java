@@ -74,7 +74,6 @@ public class Circular_Queue {
         q.add(3);
         q.add(4);
 
-        q.add(8); // queue is full
         q.display();
 
         System.out.println("Delete "+q.remove());
