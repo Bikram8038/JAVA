@@ -26,7 +26,6 @@ public class Queue_LinkedList {
             }
             tail.next=newNode;
             tail=newNode;
-//            tail.next=null;
         }
         // delete element
         public static int remove(){
