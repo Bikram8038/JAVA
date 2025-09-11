@@ -4,21 +4,18 @@ import java.util.Scanner;
 public class Main {
     static boolean ispossible(char[][] board,int row,int colm){
         //full column
-        for (int i =row-1;i>=0;i++) {  // 0 3
+        for (int i =row-1;i>=0;i--) {  // 0 3
             if(board[i][colm]=='Q'){
                 return false;
             }
         }
-        //full column
-//        for (int i = 0; i < board.length; i++) {
-//            if(board[i][colm]=='Q'){
-//                return false;
-//            }
-//        }
-        // angle
-//        for (int i = 0,j=0; i < ; i++) {
-//
-//        }
+
+        //full row
+        for (int i = colm; i >=0 ; i--) {
+            if(board[row][i]=='Q'){
+                return false;
+            }
+        }
         return true;
     }
     static void printallcombi(char[][] board, int row){
@@ -29,9 +26,10 @@ public class Main {
         for (int k = 0; k <board.length; k++) {
             if(ispossible(board,row,k)){
                 board[row][k]='Q';
+                printallcombi(board,row+1);
+                board[row][k]='X';
             }
-            printallcombi(board,row+1);
-            board[row][k]='X';
+
         }
     }
 
