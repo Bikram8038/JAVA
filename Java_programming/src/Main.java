@@ -2,6 +2,7 @@ import java.lang.*;
 import java.util.Scanner;
 
 public class Main {
+    static int count=0;
     static boolean ispossible(char[][] board,int row,int colm){
         //full column
         for (int i =row-1;i>=0;i--) {  // 0 3
@@ -16,8 +17,14 @@ public class Main {
                 return false;
             }
         }
-        //diagonal
+        //diagonal left
         for(int i=row-1,j=colm-1;i>=0 && j>=0;i--,j--){
+            if(board[i][j]=='Q'){
+                return false;
+            }
+        }
+        //diagonal right
+        for (int i =row-1,j=colm+1; i>=0 && j< board.length; i--,j++) {
             if(board[i][j]=='Q'){
                 return false;
             }
@@ -27,6 +34,7 @@ public class Main {
     static void printallcombi(char[][] board, int row){
         if(row==board.length){
             printBoard(board);
+            count++;
             return;
         }
         for (int k = 0; k <board.length; k++) {
@@ -50,6 +58,7 @@ public class Main {
           }
       }
       printallcombi(board,0);
+      System.out.println(count);
   }
     static void printBoard(char[][] board){
         System.out.println("-------------------");
@@ -59,5 +68,6 @@ public class Main {
             }
             System.out.println();
         }
+
     }
 }

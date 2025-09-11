@@ -3,7 +3,7 @@ package BackTracking;
 import java.util.Scanner;
 
 public class nQueens {
-
+    static int count=0;
     public static void main(String[] args) {
         Scanner input=new Scanner(System.in);
         System.out.print("Enter row no. : ");
@@ -15,11 +15,13 @@ public class nQueens {
             }
         }
         putQueen(board,0);
+        System.out.println("Possible out comes : "+count);
     }
     public static void putQueen(String[][] board, int row){
         //base case
         if(row== board.length){
             printBoard(board);
+            count++;
             return;
         }
         for (int j = 0; j < board.length; j++) {
