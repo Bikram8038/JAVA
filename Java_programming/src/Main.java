@@ -1,33 +1,41 @@
 import java.lang.*;
-class X{
-    static int n;
-    int s;
-    X(int a, int b){
-        n=a;
-        s=b;
-    }
-    static void increment(){
-        n=n-5;
-//        s=s+5;
-    }
-    void decrement(){
-        n-=5;
-        s-=6;
-    }
-}
+import java.util.Scanner;
+
 public class Main {
+
+    static void printallcombi(int n, char[][] board, int i, int j){
+        if(i==board.length){
+            printBoard(board);
+            return;
+        }
+        j=0;
+        while (j!=board.length){
+           if(ispossible()){
+               board[i][j]='Q';
+               j++;
+           }
+        }
+
+        printallcombi(n,board,i+1,j);
+    }
+    static void printBoard(char[][] board){
+        for (int i = 0; i <board.length; i++) {
+            for (int j = 0; j < board.length; j++) {
+                System.out.print(" "+board[i][j]);
+            }
+            System.out.println();
+        }
+    }
   public static void main(String[] args){
-      X a=new X(10,10);
-      System.out.println("n " +a.n);  //s10
-      a.n=a.n+10;
-      System.out.println("n " +a.n); //20
-      a.increment();
-      System.out.println("n " +a.n); // s15
-      X b=new X(100,200);
-      System.out.println(b.n); //100
-      a.n=a.n+10;
-      System.out.println("n " +a.s); //110
-      a.increment();
-      System.out.println("n " +b.s); // 105
+      Scanner input=new Scanner(System.in);
+      System.out.println("Enter number of queen : ");
+      int n= input.nextInt();
+      char[][] board=new char[n][n];
+      for (int i = 0; i < n; i++) {
+          for (int j = 0; j < n; j++) {
+              board[i][j]='X';
+          }
+      }
+      printallcombi(n,board,0,0);
   }
 }
