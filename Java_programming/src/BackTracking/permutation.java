@@ -1,5 +1,5 @@
+// Q: ABC => ABC ACB BAC BCA CAB CBA
 package BackTracking;
-
 public class permutation {
     public static void findPermu(String str,String newstr){
         if(str.length()==0){
