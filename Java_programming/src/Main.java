@@ -3,9 +3,9 @@ import java.util.Scanner;
 
 public class Main {
     static boolean ispossible(char[][] board,int row,int colm){
-        //full row
-        for (int i = 0; i <board.length -1; i++) {  // 0 3
-            if(board[row][i]=='Q'){
+        //full column
+        for (int i =row-1;i>=0;i++) {  // 0 3
+            if(board[i][colm]=='Q'){
                 return false;
             }
         }
@@ -27,7 +27,9 @@ public class Main {
             return;
         }
         for (int k = 0; k <board.length; k++) {
-            board[row][k]='Q';
+            if(ispossible(board,row,k)){
+                board[row][k]='Q';
+            }
             printallcombi(board,row+1);
             board[row][k]='X';
         }
@@ -46,6 +48,7 @@ public class Main {
       printallcombi(board,0);
   }
     static void printBoard(char[][] board){
+        System.out.println("-------------------");
         for (int i = 0; i <board.length; i++) {
             for (int j = 0; j < board.length; j++) {
                 System.out.print(" "+board[i][j]);
