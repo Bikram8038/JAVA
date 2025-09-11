@@ -1,3 +1,4 @@
+// print the total ways of n number of queen of nXn board.
 package BackTracking;
 
 import java.util.Scanner;
