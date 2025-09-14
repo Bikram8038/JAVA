@@ -8,6 +8,7 @@ public class Main {
     }
     static void print2(String s){
         System.out.println(s);
+        System.out.println(s);
     }
   public static void main(String[] args){
       Scanner input=new Scanner(System.in);
