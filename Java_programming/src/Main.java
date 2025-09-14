@@ -3,6 +3,9 @@ import java.util.Scanner;
 
 public class Main {
     static void print(String s){
+        print2(s);
+    }
+    static void print2(String s){
         System.out.println(s);
     }
   public static void main(String[] args){
