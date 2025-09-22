@@ -2,15 +2,11 @@ import java.lang.*;
 import java.util.Scanner;
 
 public class Main {
-    static void print(String s){
-        System.out.println(s);
-
-    }
-
   public static void main(String[] args){
-      Scanner input=new Scanner(System.in);
-      System.out.print("Enter : ");
-      String str= input.nextLine();
-      print(str);
+//      Scanner input=new Scanner(System.in);
+//      System.out.print("Enter : ");
+//      int $ = input.nextInt();
+      int i = -(~5);
+      System.out.println(i);
   }
 }
