@@ -1,25 +1,21 @@
 import java.lang.*;
 
 public class Main {
-    static void find(int f,int l,int[] arr, int elem){
-        int mid=f + (l-f)/2;
-        if(l==f && arr[l]!=elem){
-            System.out.println("Not found");
-            return;
-        }
-        if(arr[mid]==elem){
-            System.out.println("element was found idx "+ mid);
-            return;
-        }
-        if(arr[mid]<elem){
-            find(mid+1,l,arr,elem);
-        }
-        else {
-            find(f, mid - 1, arr, elem);
+    static void find(int[] arr){
+        int f=0,ls= arr.length-1;
+        while(f<=ls){
+            int temp=arr[f];
+            arr[f]=arr[ls];
+            arr[ls]=temp;
+            f++;
+            ls--;
         }
     }
   public static void main(String[] args){
-    int[] arr={1,2,3,4,5,6,7,8,9};
-    find(0, arr.length-1,arr,9);
+    int[] arr={1,2,3,4,5,6,7,8};
+    find(arr);
+      for (int i = 0; i < arr.length ; i++) {
+          System.out.print(arr[i]);
+      }
   }
 }
