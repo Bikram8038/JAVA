@@ -1,9 +1,9 @@
 import java.lang.*;
-import java.util.Scanner;
+//import java.util.Scanner;
 
 public class Main {
   public static void main(String[] args){
-      Scanner input=new Scanner(System.in);
+//      Scanner input=new Scanner(System.in);
       int i=0,m=2,flag=0;
       while(i!=20){
           for(int j=2;j<m;j++){
