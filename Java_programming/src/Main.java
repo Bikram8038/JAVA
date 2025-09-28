@@ -1,12 +1,10 @@
 import java.lang.*;
 
 public class Main {
-    // left max boundary
-    public static int[] lb={0,0,0,0,0,0,0};
-    // right max boundary
-    public static int[] rb={0,0,0,0,0,0,0};
+
     public static void findBoundary(int[] arr){
         // for left boundary
+        int[] lb=new int[arr.length];
         int i=0,j=0;
         while(j!=arr.length){
             if(arr[i]<=arr[j]){
@@ -19,6 +17,7 @@ public class Main {
             j++;
         }
         // for left boundary
+        int[] rb=new int[arr.length];
         i= arr.length-1;
         j= arr.length-1;
         while(j>=0){
@@ -31,16 +30,16 @@ public class Main {
             }
             j--;
         }
-    }
-    public static void main(String[] args){
-        int[] arrHeight={4,2,0,6,3,2,5};
-        findBoundary(arrHeight);
         int total=0;
-        for (int i = 0; i < lb.length; i++) {
+        for ( i = 0; i < lb.length; i++) {
             int minH=Math.min(lb[i],rb[i]);
-            total+=(minH-arrHeight[i]);
+            total+=(minH-arr[i]);
         }
         System.out.println(total);
+    }
+    public static void main(String[] args){
+        int[] arrHeight={4,2};
+        findBoundary(arrHeight);
 
     }
 }
