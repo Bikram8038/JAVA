@@ -1,26 +1,46 @@
 import java.lang.*;
 
 public class Main {
-    static void subArray(int[] arr){
-        int max=Integer.MIN_VALUE;
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = i; j < arr.length ; j++) {
-                int sum=0;
-                for (int k = i; k <=j ; k++) {
-                    System.out.print(arr[k]+" ");
-                    sum+=arr[k];
-                }
-                if(sum>max){
-                    max=sum;
-                }
-                System.out.println("  => sum "+sum);
+    // left max boundary
+    public static int[] lb={0,0,0,0,0,0,0};
+    // right max boundary
+    public static int[] rb={0,0,0,0,0,0,0};
+    public static void findBoundary(int[] arr){
+        // for left boundary
+        int i=0,j=0;
+        while(j!=arr.length){
+            if(arr[i]<=arr[j]){
+                lb[j]=arr[j];
+                i=j;
             }
-            System.out.println();
+            else{
+                lb[j]=arr[i];
+            }
+            j++;
         }
-        System.out.println("Max sum is : "+max);
+        // for left boundary
+        i= arr.length-1;
+        j= arr.length-1;
+        while(j>=0){
+            if(arr[i]<arr[j]){
+                rb[j]=arr[j];
+                i=j;
+            }
+            else{
+                rb[j]=arr[i];
+            }
+            j--;
+        }
     }
     public static void main(String[] args){
-        int[] arr={1,2,3,4};
-        subArray(arr);
+        int[] arrHeight={4,2,0,6,3,2,5};
+        findBoundary(arrHeight);
+        int total=0;
+        for (int i = 0; i < lb.length; i++) {
+            int minH=Math.min(lb[i],rb[i]);
+            total+=(minH-arrHeight[i]);
+        }
+        System.out.println(total);
+
     }
 }
