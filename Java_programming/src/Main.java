@@ -1,22 +1,22 @@
 import java.lang.*;
 
 public class Main {
-    public static int findProfit(int[] prices){
-        int buyPrice=Integer.MAX_VALUE;
-        int maxProfit=0;
-        for (int i = 0; i < prices.length; i++) {
-            if(buyPrice<prices[i]){
-                int profit=prices[i]-buyPrice;
-                maxProfit=Math.max(maxProfit,profit);
+    public static void findProfit(int[] prices,int n){
+        int j=0;
+        while (j!=n){
+            int temp=prices[prices.length-1];
+            for (int i =prices.length-1; i >0; i--) {
+                prices[i]=prices[i-1];
             }
-            else
-                buyPrice=prices[i];
+            prices[0]=temp;
+            j++;
         }
-        return maxProfit;
     }
     public static void main(String[] args){
         int[] prices={7,1,5,3,6,4};
-
-        System.out.println(findProfit(prices));
+        findProfit(prices,3);
+        for (int i = 0; i < prices.length; i++) {
+            System.out.println(prices[i]);
+        }
     }
 }
