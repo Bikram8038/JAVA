@@ -18,5 +18,6 @@ public class Main {
         for (int i = 0; i < prices.length; i++) {
             System.out.println(prices[i]);
         }
+
     }
 }
