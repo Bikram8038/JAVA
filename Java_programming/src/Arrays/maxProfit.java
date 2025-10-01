@@ -3,12 +3,11 @@ package Arrays;
 public class maxProfit {
     public static int findMaxProfit(int[] stocks){
         int n= stocks.length;
-        int buyPrice=stocks[0];
-        int profit=0;
-        int maxProfit=Integer.MIN_VALUE;
-        for (int i = 1; i < n; i++) {
+        int buyPrice=Integer.MAX_VALUE;
+        int maxProfit=0;
+        for (int i = 0; i < n; i++) {
             if (buyPrice<stocks[i]){
-                profit=stocks[i]-buyPrice;
+                int profit=stocks[i]-buyPrice;
                 maxProfit=Math.max(maxProfit,profit);
             }
             else
