@@ -17,11 +17,16 @@ public class Spiral_print {
             }
             //bottom side
             for (int i = endCol-1; i >=startCol ; i--) {
-
+                if(startRow==endRow){
+                    break;
+                }
                 System.out.print(arr[endCol][i]+" ");
             }
             //left side
             for (int i = endRow-1; i > startCol ; i--) {
+                if (startCol==endCol){
+                    break;
+                }
                 System.out.print(arr[i][startRow]+" ");
             }
             startRow++;
