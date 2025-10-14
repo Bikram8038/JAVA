@@ -16,7 +16,6 @@ public class String_Compression {
         }
         System.out.println(newst);
     }
-
     public static void main(String[] args) {
         String st="aaabbbccddde";
         commpress(st);
