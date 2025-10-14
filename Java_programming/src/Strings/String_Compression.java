@@ -1,18 +1,25 @@
 package Strings;
 
 public class String_Compression {
+    public static void commpress(String st){
+        String newst="";
+        for (int i = 0; i < st.length(); i++) {
+            Integer count=1;
+            while(i<st.length()-1 && st.charAt(i)==st.charAt(i+1)){
+                count++;
+                i++;
+            }
+            newst+=st.charAt(i);
+            if(count>1){
+                newst+=count.toString();
+            }
+        }
+        System.out.println(newst);
+    }
+
     public static void main(String[] args) {
         String st="aaabbbccddd";
-        char[] arr=new char[26];
-        for (int i = 0; i < st.length(); i++) {
-            int j=0;
-            while(j<=arr.length){
-                if (st.charAt(i)!=arr[i]){
-                    arr[i]=st.charAt(i);
-                }
-                j++;
-            }
 
-        }
+
     }
 }
