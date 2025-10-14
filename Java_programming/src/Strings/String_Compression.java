@@ -18,8 +18,7 @@ public class String_Compression {
     }
 
     public static void main(String[] args) {
-        String st="aaabbbccddd";
-
-
+        String st="aaabbbccddde";
+        commpress(st);
     }
 }
