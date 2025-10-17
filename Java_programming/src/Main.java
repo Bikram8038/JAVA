@@ -2,32 +2,19 @@ import java.lang.*;
 import java.util.*;
 
 public class Main {
-    public static void checkAnagrams(String st1,String st2){
-
-        if(st1.length()==st2.length()){
-            String str1=st1.toLowerCase();
-            String str2=st2.toLowerCase();
-            //convert into array
-            char[] arr1=str1.toCharArray();
-            char[] arr2=str2.toCharArray();
-            //array sort
-            Arrays.sort(arr1);
-            Arrays.sort(arr2);
-            //compare between two arrays
-            boolean result= Arrays.equals(arr1, arr2);
-
-            if (result){
-                System.out.println("Anagrams");
-            }
-            else
-                System.out.println("Not Anagrams");
+    public static int resursion(int n){
+        if(n==0){
+            return 0;
         }
-        else
-            System.out.println("Lengths are not equal");
+        if(n==1){
+            return 1;
+        }
+        return resursion(n-1)+resursion(n-2);
     }
     public static void main(String[] args) {
-        String st="rRra";
-        String st2="Rarr";
-        checkAnagrams(st,st2);
+        for (int i = 0; i < 10; i++) {
+            int n=resursion(i);
+            System.out.println(n);
+        }
     }
 }

@@ -3,7 +3,7 @@ package Recursion;
 import java.util.Scanner;
 
 public class fibonacci_nth {
-    static void fibo(int n,int i,int j){
+    public static void fibo(int n,int i,int j){
         if(n==0){
             return;
         }
@@ -19,5 +19,6 @@ public class fibonacci_nth {
         System.out.print(i);
         System.out.print(" "+j);
         fibo(n-2,i,j);
+
     }
 }
