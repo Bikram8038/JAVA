@@ -1,19 +1,33 @@
 import java.lang.*;
-import java.util.Locale;
+import java.util.*;
 
 public class Main {
-    public static void main(String[] args) {
-        String st="hi, i am bikram";
-        StringBuilder ns= new StringBuilder("");
-        ns.append(Character.toUpperCase(st.charAt(0)));
-//        System.out.println(ns);
-        for (int i =1; i < st.length(); i++) {
-            if(st.charAt(i-1)==' '){
-                ns.append(Character.toUpperCase(st.charAt(i)));
+    public static void checkAnagrams(String st1,String st2){
+
+        if(st1.length()==st2.length()){
+            String str1=st1.toLowerCase();
+            String str2=st2.toLowerCase();
+            //convert into array
+            char[] arr1=str1.toCharArray();
+            char[] arr2=str2.toCharArray();
+            //array sort
+            Arrays.sort(arr1);
+            Arrays.sort(arr2);
+            //compare between two arrays
+            boolean result= Arrays.equals(arr1, arr2);
+
+            if (result){
+                System.out.println("Anagrams");
             }
             else
-                ns.append(st.charAt(i));
+                System.out.println("Not Anagrams");
         }
-        System.out.println(ns);
+        else
+            System.out.println("Lengths are not equal");
+    }
+    public static void main(String[] args) {
+        String st="rRra";
+        String st2="Rarr";
+        checkAnagrams(st,st2);
     }
 }
