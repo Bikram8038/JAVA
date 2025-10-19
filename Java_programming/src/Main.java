@@ -2,19 +2,23 @@ import java.lang.*;
 import java.util.*;
 
 public class Main {
-    public static int resursion(int n){
-        if(n==0){
-            return 0;
-        }
-        if(n==1){
-            return 1;
-        }
-        return resursion(n-1)+resursion(n-2);
+    public static String resursion(String st,String nst,int m,boolean[] map){
+       if(m==st.length()){
+           return nst;
+       }
+       char ch=st.charAt(m);
+       if(map[ch-'a']==true){
+           return resursion(st,nst,m+1,map);
+       }
+       else{
+           map[ch-'a']=true;
+           return resursion(st,nst+ch,m+1,map);
+       }
     }
     public static void main(String[] args) {
-        for (int i = 0; i < 10; i++) {
-            int n=resursion(i);
-            System.out.println(n);
-        }
+        String st="bikramrambikpbikpal";
+        boolean[] map=new boolean[26];
+        String num=resursion(st,"",0,map);
+        System.out.println(num);
     }
 }

@@ -2,7 +2,7 @@ package Recursion;
 
 import java.util.Scanner;
 
-public class removeDuplicates {
+public class removeDuplicates$ {
     public static boolean[] map=new boolean[26];
     // a-a=0 ; b-a=1 ; c-a=2 ; d-a=3 ; e-a=4 ..........25
     static void removeChar(String str,int idx,String newstr){
