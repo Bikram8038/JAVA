@@ -6,7 +6,7 @@ public class Merge_Sort {
     public static void marge(int[] arr,int si,int mid,int li){
         int i=si;
         int j=mid+1;
-        int[] temp=new int[li-si+1];
+        int[] temp=new int[li-si+1]; //*
         int k=0;
         while(i<=mid && j<=li){
             if(arr[i]<arr[j]){
@@ -28,7 +28,7 @@ public class Merge_Sort {
             j++;k++;
         }
         //Copy array , Temp to original array.
-        for (k = 0, i=si; k < temp.length; k++,i++) {
+        for (k = 0, i=si; k < temp.length; k++,i++) {   //**
             arr[i]=temp[k];
         }
     }
