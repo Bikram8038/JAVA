@@ -2,7 +2,10 @@ import java.lang.*;
 public class Main {
     public static void main(String[] args) {
         int[] arr={5,2,3,4,8,6,7,1};
-        mergeSort(arr,0,arr.length);
+        mergeSort(arr,0,arr.length-1);
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
     }
     public static void mergeSort(int[] arr,int fi,int lst){
         if(fi>=lst){
@@ -39,7 +42,7 @@ public class Main {
             j++;
             k++;
         }
-        for (k=0,i=f; k <= temp.length; k++,i++) {
+        for (k=0,i=f; k < temp.length; k++,i++) {
             arr[i]=temp[k];
         }
     }
