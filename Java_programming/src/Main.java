@@ -8,11 +8,12 @@ public class Main {
         }
     }
     public static void QuickSort(int[] arr,int str,int end){
-        if(str<=end){
-            int pivot=partition(arr,str,end);
-            QuickSort(arr,str,pivot-1);
-            QuickSort(arr,pivot+1,end);
+        if(str>=end){
+            return;
         }
+        int pivot=partition(arr,str,end);
+        QuickSort(arr,str,pivot-1);
+        QuickSort(arr,pivot+1,end);
     }
     public static int partition(int[] arr,int st,int lst){
         int pivot=arr[lst];
