@@ -1,39 +1,39 @@
 import java.lang.*;
 public class Main {
     public static void main(String[] args) {
-        int[] arr={0,2,3,4,8,6,7,1};
-        QuickSort(arr,0,arr.length-1);
+        int[] arr={4,5,6,7,0,1,2,3};
+        rotatedSort(arr,0,0,arr.length-1);
         for (int i = 0; i < arr.length; i++) {
             System.out.println(arr[i]);
         }
     }
-    public static void QuickSort(int[] arr,int str,int end){
-        if(str>=end){
-            return;
+    public static int rotatedSort(int[] arr,int tar,int si,int ei){
+        if(si>ei){
+            return -1;
         }
-        int pivot=partition(arr,str,end);
-        QuickSort(arr,str,pivot-1);
-        QuickSort(arr,pivot+1,end);
-    }
-    public static int partition(int[] arr,int st,int lst){
-        int pivot=arr[lst];
-        int i=st;
-        int j=st;
-        while (i<lst){
-            if(arr[i]<=pivot){
-                int temp=arr[i];
-                arr[i]=arr[j];
-                arr[j]=temp;
-                j++;
+        int mid =si +(ei-si)/2;
+        if(tar==arr[mid]){
+            return mid;
+        }
+        // line 1
+        if(arr[si]<=tar){
+            if(arr[si]<=tar && tar <=arr[mid]){
+                return rotatedSort(arr,tar,si,mid-1);
             }
-            i++;
+            else{
+                return rotatedSort(arr,tar,mid+1,ei);
+            }
         }
-        int temp=arr[i];
-        arr[i]=arr[j];
-        arr[j]=temp;
-        return j;
+        // line 2
+        else{
+            if(arr[ei]>=tar && tar>=arr[mid]){
+                return rotatedSort(arr,tar,mid+1,ei);
+            }
+            else {
+                return rotatedSort(arr,tar,si,mid-1);
+            }
+        }
     }
-
 }
 
 
