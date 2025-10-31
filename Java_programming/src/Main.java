@@ -10,7 +10,7 @@ public class Main {
 }
 
 class Animal{
-    static String color;
+     String color;
     Animal(){
         System.out.println("create animal");
     }
