@@ -14,24 +14,7 @@ public class Main {
         }
         return count;
     }
-    public static int mjcount(int[] arr,int lo,int hi){
-        if(lo==hi){
-            return arr[lo];
-        }
 
-        int mid=(hi-lo)/2 + lo;
-        int left=mjcount(arr,lo,mid);
-        int right=mjcount(arr,mid+1,hi);
-
-        if(left==right){
-            return left;
-        }
-
-        int leftcount=recursion(arr,left,lo,hi);
-        int rightcount=recursion(arr,right,lo,hi);
-
-        return leftcount > rightcount ? left : right;
-    }
 }
 
 
