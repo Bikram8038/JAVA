@@ -3,9 +3,6 @@ public class Main {
     public static void main(String[] args) {
         Animal.color="black";
         System.out.println(Animal.color);
-//        Horse h1=new Horse();
-//        h1.setColor("yellow");
-//        System.out.println(h1.color) ;
     }
 }
 
