@@ -1,0 +1,2 @@
+# JAVA
+simple java codes
