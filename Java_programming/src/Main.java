@@ -1,8 +1,6 @@
 import java.lang.*;
 public class Main {
     public static void main(String[] args) {
-        Animal.color="black";
-        System.out.println(Animal.color);
     }
 }
 
