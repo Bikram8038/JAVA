@@ -18,7 +18,7 @@ public class Main {
                 capacity-=weight[idx]; //50-10=40-20=20
             }
             else{
-                finalVal+=(ratio[i][1]*capacity);
+                finalVal+=(int)(ratio[i][1]*capacity);
                 capacity=0;
                 break;
             }
