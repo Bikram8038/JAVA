@@ -19,10 +19,10 @@ public class Main {
             }
             else{
                 finalVal+= (int) (ratio[i][1]*capacity);
+                break;
             }
 
         }
-
         return finalVal;
     }
     public static void main(String[] args) {
