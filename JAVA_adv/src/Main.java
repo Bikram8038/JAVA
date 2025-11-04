@@ -6,23 +6,24 @@ public class Main {
             ratio[i][0]=i;
             ratio[i][1]=value[i]/(double)weight[i];
         }
-        // sorting base on ratio
+        // (Ascending )sorting base on ratio
         Arrays.sort(ratio,Comparator.comparing(o->o[1]));
         // putting value in W
-        int val=0;
-        int i=0;
-        while (W>=0){  //50 40 20
-            if(arr[i][2]<=W){
-                val+=arr[i][1];  //60 + 100 =160
-                W-=arr[i][2]; //50-10=40-20=20
+        int capacity=W;
+        int finalVal=0;
+        for (int i = ratio.length-1; i>=0 ; i--){  //50 40 20
+            int idx =(int)ratio[i][0] ;
+            if(weight[idx]<=capacity){
+                finalVal+=value[idx];  //60 + 100 =160
+                capacity-=weight[idx]; //50-10=40-20=20
             }
             else{
-                val+=
+                finalVal+= (int) (ratio[i][1]*capacity);
             }
-            i++;
+
         }
 
-        return val;
+        return finalVal;
     }
     public static void main(String[] args) {
         int[] value={60,100,120};
