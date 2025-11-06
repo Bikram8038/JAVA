@@ -7,6 +7,7 @@ public class Chain_of_pairs {
     public static void main(String[] args) {
         int[][] pairs={{5,24},{39,60},{5,28},{27,40},{50,90}};
 
+        // sorting
         Arrays.sort(pairs, Comparator.comparing(o->o[1]));
 
         int chainLen=1;
