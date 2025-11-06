@@ -13,12 +13,12 @@ public class Chain_of_pairs {
         int chainEnd=pairs[0][1];
 
         for (int i = 1; i < pairs.length; i++) {
-            if (pairs[i][1] > chainEnd){
+            if (pairs[i][0] > chainEnd){
                 chainLen++;
                 chainEnd=pairs[i][1];
             }
         }
 
-        System.out.println(chainLen);
+        System.out.println("maximum length of chain ="+chainLen);
     }
 }
