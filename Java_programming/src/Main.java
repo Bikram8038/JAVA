@@ -2,6 +2,7 @@ import java.lang.*;
 public class Main {
     public static void main(String[] args) {
         int[] height={4,2,0,6,3,2,5};
+        System.out.println(trappedWater(height));
     }
     public static int trappedWater(int[] height){
         int n= height.length;
@@ -19,6 +20,10 @@ public class Main {
         }
 
         int totalWater=0;
+        for (int i = 0; i < n; i++) {
+            int waterLevel = Math.max(leftmax[i],rightmax[i] );
+            totalWater+=waterLevel-height[i];
+        }
         return totalWater;
     }
 }
