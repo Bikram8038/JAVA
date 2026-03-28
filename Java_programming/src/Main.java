@@ -1,7 +1,6 @@
 import java.lang.*;
 public class Main {
     public static void main(String[] args) {
-        System.out.println("OK");
         int[] height={4,2,0,6,3,2,5};
         System.out.println(trappedWater(height));
     }
